@@ -22,7 +22,7 @@ supports
 * Install required packages:
 
 ```sh
-npm ci
+npm install
 ```
 
 Create the `codec-string.js` bundles:
