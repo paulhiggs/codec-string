@@ -26,11 +26,8 @@ jobs:
       - name: Provision NPM
         run: npm install
 
-      - name: Create Webpacks
-        run: |
-          npx webpack --config ./webpack-esm.cjs --mode production
-          npx webpack --config ./webpack-cjs.cjs --mode production  --no-output-clean
-          npx webpack --config ./webpack-script.cjs --mode production --no-output-clean
+      - name: Build bundles and run tests
+        run: npm run build
 
       - name: Show Results
-        run: ls -l .
+        run: ls -lR dist
