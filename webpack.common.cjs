@@ -1,11 +1,11 @@
 //const path = require('path');
-const { CleanWebpackPlugin } = require('clean-webpack-plugin');
 const ESLintPlugin = require('eslint-webpack-plugin');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 
 const  package_json = require('./package.json');
 
-const webpackSettings = ({ clean, chunks, scriptLoading }) => ({
+// each build writes to its own dist/ sub-directory, which webpack empties before emitting (output.clean)
+const webpackSettings = ({ chunks, scriptLoading }) => ({
 	entry: {
 		'codec-string': './src/index.js',
 		app: {
@@ -27,9 +27,6 @@ const webpackSettings = ({ clean, chunks, scriptLoading }) => ({
 		extensions: ['*', '.js'],
 	},
 	plugins: [
-		new CleanWebpackPlugin({
-			dry: !!clean,
-		}),
 		new ESLintPlugin(),
 		new HtmlWebpackPlugin({
 			title: 'Codec string decoder (parse+print mode)',
@@ -51,7 +48,7 @@ const webpackSettings = ({ clean, chunks, scriptLoading }) => ({
 		}),
 	],
 	output: {
-		clean: !!clean,
+		clean: true,
 		filename: `[name].js`,
 		globalObject: 'self',
 	},

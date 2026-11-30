@@ -18,10 +18,17 @@ supports
 
 ## Installation
 
-* Install [nodejs](https://nodejs.org/en)
+* Install [nodejs](https://nodejs.org/en) with npm 11 or later (check with `npm --version`; upgrade with `npm install -g npm@latest`)
 * Install required packages:
 
 ```sh
+npm install
+```
+
+If `npm install` reports an `ERESOLVE` conflict involving `@babel/core` or `@babel/preset-env`, your checkout still holds packages from an older version. Remove them and install again:
+
+```sh
+rm -rf node_modules package-lock.json
 npm install
 ```
 

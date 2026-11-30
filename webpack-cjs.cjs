@@ -1,9 +1,24 @@
 const path = require('path');
 const CopyPlugin = require('copy-webpack-plugin');
-const DelWebpackPlugin = require('del-webpack-plugin');
 const { merge } = require('webpack-merge');
 
 const common = require('./webpack.common.cjs');
+
+// the CommonJS build only ships the library: drop the demo page and its script from the emitted assets
+class OmitAssetsPlugin {
+	constructor(names) {
+		this.names = names;
+	}
+
+	apply(compiler) {
+		const { Compilation } = compiler.webpack;
+		compiler.hooks.thisCompilation.tap('OmitAssetsPlugin', (compilation) => {
+			compilation.hooks.processAssets.tap({ name: 'OmitAssetsPlugin', stage: Compilation.PROCESS_ASSETS_STAGE_REPORT }, () => {
+				for (const name of this.names) if (compilation.getAsset(name)) compilation.deleteAsset(name);
+			});
+		});
+	}
+}
 
 module.exports = merge(
 	common.webpackSettings({
@@ -31,11 +46,7 @@ module.exports = merge(
 					},
 				],
 			}),
-			new DelWebpackPlugin({
-				include: ['index.html', 'app.cjs'],
-				info: false,
-				keepGeneratedAssets: false,
-			}),
+			new OmitAssetsPlugin(['index.html', 'app.cjs']),
 		],
 	}
 );
